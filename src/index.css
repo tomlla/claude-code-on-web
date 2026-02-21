@@ -1,0 +1,285 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: #0a0a0a;
+	color: #e0e0e0;
+	font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+	display: flex;
+	justify-content: center;
+	min-height: 100vh;
+}
+
+#root {
+	display: flex;
+	justify-content: center;
+}
+
+.app {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 1rem;
+	gap: 1rem;
+}
+
+.app__title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	background: linear-gradient(135deg, #00f0f0, #a000f0, #f00000, #f0a000);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: title-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes title-glow {
+	from {
+		filter: brightness(1);
+		text-shadow: 0 0 10px rgba(160, 0, 240, 0.3);
+	}
+	to {
+		filter: brightness(1.3);
+		text-shadow: 0 0 20px rgba(160, 0, 240, 0.6);
+	}
+}
+
+/* Tetris layout */
+.tetris {
+	display: flex;
+	gap: 1.5rem;
+	align-items: flex-start;
+}
+
+.tetris__board-wrapper {
+	position: relative;
+	border: 2px solid #333;
+	border-radius: 4px;
+	overflow: hidden;
+	box-shadow:
+		0 0 30px rgba(160, 0, 240, 0.15),
+		inset 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+.tetris__sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	min-width: 150px;
+}
+
+/* Board */
+.board {
+	display: grid;
+	grid-template-columns: repeat(10, 30px);
+	grid-template-rows: repeat(20, 30px);
+	background: #111;
+}
+
+/* Cells */
+.cell {
+	border: 1px solid;
+	transition: background-color 0.1s ease;
+}
+
+.cell--filled {
+	box-shadow:
+		inset 0 0 8px rgba(255, 255, 255, 0.25),
+		inset 2px 2px 4px rgba(255, 255, 255, 0.15);
+	animation: cell-place 0.15s ease-out;
+}
+
+@keyframes cell-place {
+	from {
+		transform: scale(0.7);
+		opacity: 0.5;
+	}
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+.cell--ghost {
+	border-style: dashed;
+	border-width: 1px;
+	opacity: 0.35;
+}
+
+.cell--empty {
+	background: #111;
+}
+
+/* Next piece */
+.next-piece {
+	background: #151515;
+	border: 1px solid #333;
+	border-radius: 6px;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.next-piece h3 {
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: #888;
+}
+
+.next-piece__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, 30px);
+}
+
+/* Scoreboard */
+.scoreboard {
+	background: #151515;
+	border: 1px solid #333;
+	border-radius: 6px;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.scoreboard__item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+
+.scoreboard__item h3 {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: #888;
+}
+
+.scoreboard__item span {
+	font-size: 1.5rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: #fff;
+}
+
+/* Controls */
+.tetris__controls {
+	background: #151515;
+	border: 1px solid #333;
+	border-radius: 6px;
+	padding: 1rem;
+}
+
+.tetris__controls h3 {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: #888;
+	margin-bottom: 0.5rem;
+}
+
+.tetris__controls ul {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	font-size: 0.8rem;
+	color: #aaa;
+}
+
+kbd {
+	display: inline-block;
+	background: #222;
+	border: 1px solid #444;
+	border-radius: 3px;
+	padding: 0 0.35em;
+	font-size: 0.75rem;
+	font-family: inherit;
+	min-width: 1.5em;
+	text-align: center;
+}
+
+/* Overlay */
+.overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.8);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	backdrop-filter: blur(3px);
+	animation: overlay-fade-in 0.3s ease-out;
+	z-index: 10;
+}
+
+@keyframes overlay-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.overlay__content {
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	animation: overlay-slide-up 0.3s ease-out;
+}
+
+@keyframes overlay-slide-up {
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.overlay__content h2 {
+	font-size: 2rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+}
+
+.overlay__score {
+	font-size: 1.2rem;
+	color: #ccc;
+}
+
+.overlay__content button {
+	background: linear-gradient(135deg, #a000f0, #6000c0);
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 0.6rem 1.5rem;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.overlay__content button:hover {
+	transform: scale(1.05);
+	box-shadow: 0 0 15px rgba(160, 0, 240, 0.5);
+}
+
+.overlay__content button:active {
+	transform: scale(0.97);
+}
